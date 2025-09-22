@@ -25,3 +25,12 @@ npm run dev:api
 Authentication works in two modes:
 1. With Supabase keys configured → uses Supabase Auth (signup, login, email confirmation, session persistence).
 2. Without keys → falls back to a fake local auth for development/demo, storing sessions in localStorage.
+
+## 📚 API Overview
+
+### 📒 Notebooks
+- `GET /api/notebooks` → list all notebooks  
+- `POST /api/notebooks` → create new notebook `{ name, description? }`  
+- `GET /api/notebooks/:id` → get single notebook  
+- `PUT /api/notebooks/:id` → update notebook `{ name, description? }`  
+- `DELETE /api/notebooks/:id` → delete notebook  

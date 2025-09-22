@@ -1,22 +1,27 @@
-import { useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
-import { useAuth } from '../state/AuthContent';
+import { useState } from "react";
+import { Layout } from "antd";
+import NotebookList from "../components/NotebookList";
+
+const { Sider, Content } = Layout;
 
 export default function Shell() {
-  const { session } = useAuth();
-  const nav = useNavigate();
-
-  useEffect(() => {
-    if (session.status === 'anon') nav('/login', { replace: true });
-  }, [session, nav]);
-
-  if (session.status !== 'authed') {
-    return <div style={{ padding: 20 }}>Loading…</div>;
-  }
+  const [selectedNotebook, setSelectedNotebook] = useState<string | null>(null);
 
   return (
-    <div className="shell">
-      <h2>Welcome, {session.email}</h2>
-    </div>
+    <Layout style={{ height: "calc(100vh - 64px)" }}>
+      <Sider width={300} theme="light" style={{ padding: "1rem" }}>
+        <NotebookList
+          onSelect={setSelectedNotebook}
+          selectedId={selectedNotebook}
+        />
+      </Sider>
+      <Content style={{ padding: "1.5rem" }}>
+        {selectedNotebook ? (
+          <div>Show notes for notebook {selectedNotebook}</div>
+        ) : (
+          <div>Select a notebook</div>
+        )}
+      </Content>
+    </Layout>
   );
 }
