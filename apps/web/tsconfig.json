@@ -1,0 +1,10 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "jsx": "react-jsx",          // 👈 enables JSX with React 17+ transform
+    "lib": ["DOM", "DOM.Iterable", "ESNext"],
+    "types": ["vite/client"]     // for Vite env vars
+  },
+  "include": ["src"],
+  "exclude": ["node_modules", "dist"]
+}

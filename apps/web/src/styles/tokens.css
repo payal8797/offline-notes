@@ -1,0 +1,17 @@
+:root {
+  --bg: #f9fafb;
+  --text: #111827;
+  --surface: #ffffff;
+  --border: #d1d5db;
+  --primary: #2563eb;
+  --primary-dark: #1e40af;
+}
+
+:root[data-theme='dark'] {
+  --bg: #111827;
+  --text: #f9fafb;
+  --surface: #1f2937;
+  --border: #374151;
+  --primary: #3b82f6;
+  --primary-dark: #1e40af;
+}
