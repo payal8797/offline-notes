@@ -63,16 +63,6 @@ export default function NoteDetail({ noteId }: Props) {
 
   return (
     <div style={{ padding: "1.5rem" }}>
-      {/* Toolbar */}
-      <div style={{ marginBottom: "1rem", display: "flex", gap: "1rem" }}>
-        <Text strong>B</Text>
-        <Text italic>I</Text>
-        <Text underline>H</Text>
-        <Text code>{"</>"}</Text>
-        <div style={{ marginLeft: "auto", color: saving ? "orange" : "green" }}>
-          {saving ? "Saving…" : "Synced"}
-        </div>
-      </div>
 
       {/* Title */}
       <Input
@@ -92,14 +82,9 @@ export default function NoteDetail({ noteId }: Props) {
           setContent(val || "");
           if (note) saveNote(note.id, { content: val || "" });
         }}
-        height={400}
+        height={1000}
       />
 
-      {/* Tags (placeholder for now) */}
-      <div style={{ marginTop: "1rem" }}>
-        <Tag color="blue">react</Tag>
-        <Tag color="green">offline</Tag>
-      </div>
     </div>
   );
 }
