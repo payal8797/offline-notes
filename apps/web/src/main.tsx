@@ -4,12 +4,12 @@ import { createBrowserRouter, RouterProvider } from "react-router-dom";
 
 import { AuthProvider } from "./state/AuthContent";
 import App from "./App";
-import Shell from "./routes/Shell";
+import Shell from "./pages/Shell";
 import Login from "./routes/Login";
 import Register from "./routes/Register";
 import Admin from "./routes/Admin";
-import "antd/dist/reset.css"; // AntD baseline styles
 
+import "antd/dist/reset.css";
 import "./styles/tokens.css";
 import "./styles/global.css";
 

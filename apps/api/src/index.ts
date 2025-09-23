@@ -1,6 +1,7 @@
 import fastify from "fastify";
 import cors from "@fastify/cors";
 import { notebooksRoutes } from "./routes/notebooks";
+import { notesRoutes } from "./routes/notes";
 
 const app = fastify();
 
@@ -11,6 +12,7 @@ app.register(cors, {
 });
 
 app.register(notebooksRoutes, { prefix: "/api" });
+app.register(notesRoutes, { prefix: "/api" });
 
 app.get("/health", async () => ({ status: "ok" }));
 
